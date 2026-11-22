@@ -47,6 +47,7 @@ namespace UniGame.LeoEcs.ViewSystem
             
             //if view entity is dead and 
             ecsSystems.Add(new CloseViewByDeadEntitySystem());
+            ecsSystems.Add(new CloseViewByDeadOwnerSystem());
             ecsSystems.Add(new CloseViewSystem());
             ecsSystems.Add(new ViewServiceInitSystem());
             ecsSystems.Add(new CloseAllViewsSystem());
