@@ -5,6 +5,7 @@
     using System.Runtime.CompilerServices;
     using UniGame.Proto.Ownership;
     using Ecs.Core.Components;
+    using Game.Ecs.Characteristics.Health.Components;
     using Leopotam.EcsProto;
     using Leopotam.EcsProto.QoL;
     using UniGame.LeoEcs.Bootstrap.Runtime.Attributes;
@@ -30,6 +31,7 @@
         private ProtoItExc _ownerFilter = It
             .Chain<PrepareToDeathComponent>()
             .Exc<DeleteEntityNextComponent>()
+            .Exc<AwaitDeathCompleteComponent>()
             .End();
 
         public void Init(IProtoSystems systems)

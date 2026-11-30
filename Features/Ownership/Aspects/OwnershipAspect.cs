@@ -1,6 +1,7 @@
 ﻿namespace UniGame.Proto.Ownership
 {
     using System;
+    using Game.Ecs.Characteristics.Health.Components;
     using Game.Ecs.Core.Components;
     using Leopotam.EcsProto;
     using Leopotam.EcsProto.QoL;
@@ -26,6 +27,7 @@
         public ProtoPool<LifeTimeComponent> LifeTime;
         public ProtoPool<PrepareToDeathComponent> PrepareToDeath;
         public ProtoPool<DeleteEntityNextComponent> DeleteEntity;
+        public ProtoPool<AwaitDeathCompleteComponent> AwaitDeath;
         
         // Events
         public ProtoPool<OwnerDestroyedEvent> OwnerDestroyed;
