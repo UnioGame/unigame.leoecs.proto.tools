@@ -40,6 +40,7 @@
         // UiToolkit
         public ProtoPool<UiToolkitElementComponent> UiToolkitElement;
         public ProtoPool<UiToolkitElementsRegistryComponent> UiToolkitElementsRegistry;
+        public ProtoPool<UiToolkitDocumentComponent> UiToolkitDocument;
         
         //events
         public ProtoPool<ViewStatusSelfEvent> StatusChanged;

@@ -13,6 +13,7 @@
     /// <summary>
     /// Registers UI Toolkit elements of every view as entities: the whole tree when the root appears,
     /// then single elements added to or removed from the tree while the view is open.
+    /// Панели вне системы вьюх (UiToolkitDocumentComponent) регистрируются так же.
     /// </summary>
 #if ENABLE_IL2CPP
     using Unity.IL2CPP.CompilerServices;
@@ -30,6 +31,10 @@
 
         private ProtoIt _viewFilter = ViewIt
             .ViewChain()
+            .End();
+
+        private ProtoIt _documentFilter = It
+            .Chain<UiToolkitDocumentComponent>()
             .End();
 
         private ProtoIt _registryFilter = It
@@ -54,6 +59,21 @@
                 if (ReferenceEquals(registryComponent.Value.Root, root)) continue;
 
                 registryComponent.Value.Rebuild(_world, viewEntity, root);
+            }
+
+            foreach (var documentEntity in _documentFilter)
+            {
+                var document = _viewAspect.UiToolkitDocument.Get(documentEntity).Document;
+                // Панель собирается не в кадр создания объекта, до этого корня нет.
+                var root = document != null ? document.rootVisualElement : null;
+                if (root == null) continue;
+
+                ref var registryComponent = ref _viewAspect.UiToolkitElementsRegistry.GetOrAddComponent(documentEntity);
+                registryComponent.Value ??= new UiToolkitElementsRegistry();
+
+                if (ReferenceEquals(registryComponent.Value.Root, root)) continue;
+
+                registryComponent.Value.Rebuild(_world, documentEntity, root);
             }
 
             ReleaseDetachedElements();
