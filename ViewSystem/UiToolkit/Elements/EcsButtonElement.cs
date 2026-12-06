@@ -42,8 +42,15 @@
             return true;
         }
 
+        /// <summary>
+        /// Включает и выключает кнопку. Выключенная серая и кликов не принимает.
+        /// Без смены значения ничего не делает, поэтому звать можно каждый кадр.
+        /// </summary>
         public void SetInteractable(bool value)
         {
+            if (_button.enabledSelf == value)
+                return;
+
             _button.SetEnabled(value);
 
             if (!value)
