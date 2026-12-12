@@ -1,4 +1,4 @@
-﻿namespace UniGame.LeoEcs.ViewSystem
+namespace UniGame.LeoEcs.ViewSystem
 {
     using System;
     using System.Runtime.CompilerServices;
@@ -126,8 +126,18 @@
                 viewObject.ConvertGameObjectToEntity(_world, viewEntity);
             }
 
-            request.Owner.AddChild(viewEntity, _world);
-            
+            // UI без владельца игнориурем в проверке.
+            // UI c владельцем, который умер, закрываем.
+            if (request.Owner.Unpack(_world, out var owner))
+            {
+                owner.AddChild(viewEntity, _world);
+            }
+            else if (request.Owner != default)
+            {
+                view.Close();
+                return (ProtoEntity)(-1);
+            }
+
             return viewEntity;
         }
 
