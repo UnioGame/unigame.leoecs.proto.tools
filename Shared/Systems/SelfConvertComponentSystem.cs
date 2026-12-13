@@ -18,13 +18,20 @@
 #endif
     [Serializable]
     [ECSDI]
-    public class SelfConvertComponentSystem<TTrigger,TTarget> : IProtoRunSystem
+    public class SelfConvertComponentSystem<TTrigger,TTarget> : IProtoInitSystem, IProtoRunSystem
         where TTrigger : struct
         where TTarget : struct
     {
         private ProtoWorld _world;
         private ProtoItExc _filter = It.Chain<TTrigger>().Exc<TTarget>().End();
         private ProtoPool<TTarget> _targetPool;
+
+        // Пул обобщённого компонента ECSDI не заполняет, аспекта под него нет
+        public void Init(IProtoSystems systems)
+        {
+            _world = systems.GetWorld();
+            _targetPool = _world.GetPool<TTarget>();
+        }
 
         public void Run()
         {
